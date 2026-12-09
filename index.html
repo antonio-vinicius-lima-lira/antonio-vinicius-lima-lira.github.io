@@ -95,7 +95,8 @@ section{padding:5rem 0}
 .passos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:2.2rem}
 .passos li{counter-increment:p;border-top:3px solid var(--teal);padding-top:1rem}
 .passos li::before{content:counter(p);display:block;font-weight:800;font-size:2rem;color:var(--teal);line-height:1;margin-bottom:.5rem}
-.passos p{color:var(--cinza);font-size:.97rem;margin-top:.3rem}
+.passos h3{min-height:2.5em;line-height:1.25}
+.passos p{color:var(--cinza);font-size:.97rem;margin-top:.4rem}
 
 /* contato */
 .contato{background:var(--tinta);color:#fff}
@@ -122,6 +123,7 @@ footer .container{border-top:1px solid rgba(255,255,255,.12);padding-top:1.3rem;
   .hero{padding:3rem 0}
   section{padding:3.8rem 0}
   .servicos .lista,.cards,.passos{grid-template-columns:1fr}
+  .passos h3{min-height:0}
   .papel{padding:1.6rem}
   .placa .etiqueta{left:10px}
 }
@@ -225,10 +227,10 @@ footer .container{border-top:1px solid rgba(255,255,255,.12);padding-top:1.3rem;
     <div class="container">
       <h2 id="t-processo">Como trabalho</h2>
       <ol class="passos">
-        <li><h3>Conversa</h3><p>Entendo o seu objetivo, o seu público e o que o site precisa ter.</p></li>
-        <li><h3>Layout</h3><p>Mostro as telas antes de programar, para você aprovar ou pedir ajustes.</p></li>
-        <li><h3>Desenvolvimento</h3><p>Construo o site e envio versões de teste para você acompanhar.</p></li>
-        <li><h3>Entrega</h3><p>Publico o site no ar e dou suporte para os ajustes depois.</p></li>
+        <li><h3>Diagnóstico e Planejamento</h3><p>Alinhamos seus objetivos, o perfil do seu público e todas as funcionalidades essenciais para o sucesso do seu site.</p></li>
+        <li><h3>Prototipação e Design (Layout)</h3><p>Apresento o visual completo das telas antes da programação, permitindo que você aprove a estrutura ou solicite ajustes com total segurança.</p></li>
+        <li><h3>Desenvolvimento e Acompanhamento</h3><p>Codifico o projeto aplicando as melhores práticas e compartilho versões de homologação para que você acompanhe a evolução em tempo real.</p></li>
+        <li><h3>Lançamento e Suporte</h3><p>Realizo a publicação oficial do site no ar e ofereço suporte contínuo para eventuais ajustes e melhorias pós-entrega.</p></li>
       </ol>
     </div>
   </section>
