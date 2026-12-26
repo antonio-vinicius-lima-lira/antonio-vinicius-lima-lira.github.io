@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartWallet | App de finanças pessoais por Vinicius Lira</title>
+<meta name="description" content="App de finanças pessoais com contas, cartões, orçamento, metas e importação de extrato. Feito em React Native, Django e PostgreSQL.">
+<link rel="canonical" href="https://antonio-vinicius-lima-lira.github.io/smartwallet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SmartWallet, app de finanças pessoais">
+<meta property="og:description" content="Contas, cartões, orçamento, metas e importação de extrato em um app feito com React Native e Django.">
+<meta property="og:url" content="https://antonio-vinicius-lima-lira.github.io/smartwallet/">
+<meta property="og:image" content="https://antonio-vinicius-lima-lira.github.io/smartwallet/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23087a6b'/%3E%3Cpath d='M16 7l9 4.500-9 4.500-9-4.500zM7 16l9 4.500 9-4.500M7 20.500l9 4.500 9-4.500' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
+<style>
+:root{--fundo:#eef5f3;--papel:#fff;--tinta:#0d2b29;--suave:#48635f;--linha:#cfe0dc;--verde:#087a6b;--verde-texto:#076356;--menta:#d6f3e9;--moldura:#0d2b29;color-scheme:light}
+:root.escuro{--fundo:#0b141f;--papel:#152130;--tinta:#eef7f5;--suave:#a5bab8;--linha:#28394a;--verde:#087a6b;--verde-texto:#6fdcc0;--menta:#12382f;--moldura:#33475a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1.0625rem/1.55 "Figtree Variable",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--verde-texto);outline-offset:3px;border-radius:8px}
+.larg{width:min(100% - 40px,1120px);margin-inline:auto}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.topo a{text-decoration:none;font-weight:600;padding:8px 0}
+.topo a:hover{color:var(--verde-texto)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;letter-spacing:-.04em;font-weight:750}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.12;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h3{font-size:1.125rem;font-weight:650;line-height:1.3}
+.suave{color:var(--suave)}
+
+/* vitrine */
+.vitrine{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto 1fr;gap:0 72px;align-items:start;padding:28px 0 88px}
+.abre p{font-size:1.2rem;max-width:33em;margin-top:18px;color:var(--suave);text-wrap:pretty}
+.funcoes{margin-top:34px;border-top:1px solid var(--linha)}
+.funcoes button{all:unset;box-sizing:border-box;display:block;width:100%;padding:13px 16px;border-bottom:1px solid var(--linha);cursor:pointer;position:relative}
+.funcoes button:hover{background:color-mix(in srgb,var(--papel) 60%,transparent)}
+.funcoes button:focus-visible{outline:3px solid var(--verde-texto);outline-offset:-3px}
+.funcoes b{font-weight:650;display:block}
+.funcoes span{display:none;color:var(--suave);max-width:46em}
+.funcoes [aria-pressed=true]{background:var(--papel)}
+.funcoes [aria-pressed=true] b{color:var(--verde-texto)}
+.funcoes [aria-pressed=true] span{display:block}
+.aparelho{grid-column:2;grid-row:1/3;position:sticky;top:20px}
+.tela{border:9px solid var(--moldura);border-radius:44px;overflow:hidden;background:var(--papel);aspect-ratio:640/1333;box-shadow:0 26px 60px -22px #06302b66}
+.tela img{display:block;width:100%;height:100%;object-fit:cover}
+.tema{display:flex;justify-content:center;gap:4px;margin:18px auto 0;padding:4px;width:max-content;background:var(--papel);border:1px solid var(--linha);border-radius:99px}
+.tema button{font:600 .95rem/1 inherit;font-family:inherit;border:0;background:none;color:var(--suave);padding:11px 18px;border-radius:99px;cursor:pointer}
+.tema [aria-pressed=true]{background:var(--verde);color:#fff}
+
+/* regras */
+.regras{background:#07504a;color:#eafaf5;padding:76px 0}
+.regras .larg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 72px}
+.regras p{color:#c3e4db}
+.regras h2+p{margin-top:16px;max-width:28em}
+.regras dl{margin:0}
+.regras dl div{padding:20px 0;border-bottom:1px solid #ffffff2b}
+.regras dl div:first-child{padding-top:4px}
+.regras dl div:last-child{border:0;padding-bottom:0}
+.regras dt{font-weight:650;font-size:1.125rem}
+.regras dd{margin:5px 0 0;color:#c3e4db}
+
+/* construção */
+.feito{padding:80px 0}
+.camadas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border:1px solid var(--linha);border-radius:18px;background:var(--papel);overflow:hidden}
+.camadas>div{padding:24px 26px}
+.camadas>div+div{border-left:1px solid var(--linha)}
+.camadas p{color:var(--suave);margin-top:6px}
+.camadas .com{color:var(--verde-texto);font-weight:600;margin-top:14px}
+.feito>.larg>p{color:var(--suave);max-width:44em;margin-top:24px}
+
+.situacao{border-top:1px solid var(--linha);padding:76px 0}
+.colunas{display:grid;grid-template-columns:1fr 1fr;gap:32px 72px;margin-top:32px}
+.colunas ul{list-style:none;margin:12px 0 0;padding:0}
+.colunas li{padding:10px 0;border-bottom:1px solid var(--linha)}
+.contato{background:var(--menta);padding:64px 0}
+.contato .larg{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
+.contato p{margin-top:10px;max-width:36em}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.botao{display:inline-block;padding:14px 22px;border-radius:14px;font-weight:650;text-decoration:none;border:1.5px solid var(--verde-texto)}
+.botao.cheio{background:var(--verde);border-color:var(--verde);color:#fff}
+.botao:hover{filter:brightness(1.1)}
+footer{padding:26px 0 34px;color:var(--suave);font-size:.95rem}
+
+@media(max-width:900px){
+ .vitrine{grid-template-columns:1fr;grid-template-rows:none;gap:28px;padding-bottom:60px}
+ .aparelho{grid-column:1;grid-row:auto;position:static;width:min(270px,74vw);margin-inline:auto}
+ .funcoes{margin-top:8px}
+ .regras .larg,.colunas{grid-template-columns:1fr}
+ .camadas{grid-template-columns:1fr}.camadas>div+div{border-left:0;border-top:1px solid var(--linha)}
+ .regras,.feito,.situacao{padding:56px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="larg topo"><a href="../">← Portfólio de Vinicius Lira</a></header>
+
+<main>
+<section class="larg vitrine">
+ <div class="abre">
+  <h1>SmartWallet</h1>
+  <p>Um app para saber quanto entrou, quanto saiu e quanto ainda dá para gastar no mês. Reúne contas, cartões, orçamento e metas no mesmo lugar.</p>
+ </div>
+ <div class="aparelho">
+  <div class="tela"><img id="tela" src="telas/resumo.webp" width="640" height="1333" alt="Tela de resumo do SmartWallet"></div>
+  <div class="tema" role="group" aria-label="Tema do app"><button type="button" data-tema="claro" aria-pressed="true">Claro</button><button type="button" data-tema="escuro" aria-pressed="false">Escuro</button></div>
+ </div>
+ <div class="funcoes" role="group" aria-label="Telas do app">
+  <button type="button" data-tela="resumo" aria-pressed="true"><b>Resumo do mês</b><span>Saldo, entradas e saídas do período, com atalhos para o que se usa todo dia.</span></button>
+  <button type="button" data-tela="transacoes" aria-pressed="false"><b>Transações</b><span>Despesas, receitas e transferências, com busca, filtros e lançamentos que se repetem.</span></button>
+  <button type="button" data-tela="fatura" aria-pressed="false"><b>Cartões e faturas</b><span>Cada compra cai na fatura certa conforme o dia de fechamento, inclusive as parceladas.</span></button>
+  <button type="button" data-tela="orcamento" aria-pressed="false"><b>Orçamento</b><span>Um limite por categoria. O app avisa a partir de 80% e quando o limite é ultrapassado.</span></button>
+  <button type="button" data-tela="metas" aria-pressed="false"><b>Metas</b><span>Valor, prazo e depósito mensal automático. O dinheiro guardado sai do saldo da conta escolhida.</span></button>
+  <button type="button" data-tela="importar" aria-pressed="false"><b>Importação de extrato</b><span>Lê arquivos OFX e CSV, sugere as categorias e deixa a pessoa revisar antes de salvar.</span></button>
+  <button type="button" data-tela="relatorio" aria-pressed="false"><b>Relatório mensal</b><span>Gastos por categoria em gráfico, com versão em PDF para guardar ou compartilhar.</span></button>
+ </div>
+</section>
+
+<section class="regras"><div class="larg">
+ <div><h2>O difícil é a conta bater</h2><p>Boa parte do trabalho foi definir o que conta como gasto e o que só muda o dinheiro de lugar.</p></div>
+ <dl>
+  <div><dt>Pagar a fatura não é gastar de novo</dt><dd>A compra entra como gasto no dia em que foi feita. O pagamento só tira o dinheiro da conta.</dd></div>
+  <div><dt>Transferência não é receita nem despesa</dt><dd>Mover dinheiro da conta para a poupança muda os dois saldos e não altera o total do mês.</dd></div>
+  <div><dt>O mesmo extrato pode ser importado duas vezes</dt><dd>As movimentações repetidas são reconhecidas e chegam desmarcadas na revisão.</dd></div>
+  <div><dt>Conta pendente não mexe no saldo</dt><dd>Ela já aparece no orçamento do mês, mas o saldo só muda quando for paga.</dd></div>
+ </dl>
+</div></section>
+
+<section class="feito"><div class="larg">
+ <h2>Como foi construído</h2>
+ <div class="camadas">
+  <div><h3>App</h3><p>Um só código para Android, iOS e web, com tema claro e escuro.</p><p class="com">React Native, Expo e TypeScript</p></div>
+  <div><h3>API</h3><p>Regras financeiras, login por token, leitura de extratos e geração do PDF.</p><p class="com">Python e Django REST Framework</p></div>
+  <div><h3>Dados e tarefas</h3><p>Banco relacional, cache e rotinas diárias para recorrências, metas e avisos.</p><p class="com">PostgreSQL, Redis e Celery</p></div>
+ </div>
+ <p>São 139 testes automatizados, 123 na API e 16 no app. A cada envio de código, eles rodam no GitHub Actions, e a API só é publicada se todos passarem. O ambiente completo sobe com Docker.</p>
+</div></section>
+
+<section class="situacao"><div class="larg">
+ <h2>Em que ponto está</h2>
+ <div class="colunas">
+  <div><h3>Pronto</h3><ul><li>API publicada na nuvem</li><li>Todas as telas mostradas nesta página</li><li>Fluxo completo testado no navegador, do cadastro ao relatório</li></ul></div>
+  <div><h3>Próximas etapas</h3><ul><li>Testes em aparelhos Android e iOS</li><li>Recuperação de senha e verificação em duas etapas</li><li>Uso sem internet</li><li>Publicação na Google Play e na App Store</li></ul></div>
+ </div>
+</div></section>
+
+<section class="contato"><div class="larg">
+ <div><h2>Quer ver por dentro?</h2><p>O código é privado. Posso mostrar o app funcionando e explicar as decisões do projeto em uma conversa.</p></div>
+ <div class="acoes"><a class="botao cheio" href="https://wa.me/5598970151375?text=Ol%C3%A1%2C%20Vinicius!%20Vi%20o%20SmartWallet%20no%20seu%20portf%C3%B3lio.">Falar no WhatsApp</a><a class="botao" href="../">Ver outros projetos</a></div>
+</div></section>
+</main>
+<footer><div class="larg">Projeto de Antônio Vinicius Lima Lira. As pessoas e os valores das telas são fictícios.</div></footer>
+
+<script>
+const raiz=document.documentElement,tela=document.getElementById('tela');
+const telas=[...document.querySelectorAll('[data-tela]')],temas=[...document.querySelectorAll('[data-tema]')];
+let atual='resumo',escuro=false;
+function mostrar(){
+  tela.src='telas/'+atual+(escuro?'-escuro':'')+'.webp';
+  const b=telas.find(t=>t.dataset.tela===atual);
+  tela.alt='Tela do SmartWallet: '+b.querySelector('b').textContent;
+  telas.forEach(t=>t.setAttribute('aria-pressed',t===b));
+  temas.forEach(t=>t.setAttribute('aria-pressed',(t.dataset.tema==='escuro')===escuro));
+  raiz.classList.toggle('escuro',escuro);
+}
+telas.forEach(t=>t.onclick=()=>{atual=t.dataset.tela;mostrar();const r=tela.getBoundingClientRect();if(r.bottom<r.height*.6)tela.scrollIntoView({block:'center'})});
+temas.forEach(t=>t.onclick=()=>{escuro=t.dataset.tema==='escuro';mostrar()});
+escuro=matchMedia('(prefers-color-scheme: dark)').matches;mostrar();
+</script>
+</body>
+</html>
